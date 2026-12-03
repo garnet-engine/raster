@@ -104,9 +104,6 @@ module Garnet::Raster
 
     private def self.write_pixels(json : JSON::Builder, image : TiledImage, stem : String, files : Hash(String, Bytes)?) : Nil
       content = image.content_bounds
-      if image.format.gray? && content.empty? && image.tile_count == 0
-        content = Rect.new(0, 0, 0, 0)
-      end
       json.field "offset", [content.x, content.y]
       json.field "size", [content.width, content.height]
       return if content.empty? || files.nil?

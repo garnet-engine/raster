@@ -50,6 +50,7 @@ module Garnet::Raster
     @snapshots = {} of Int64 => Snapshot
     @next_snapshot = 0_i64
     @session : StrokeSession? = nil
+    @pixel_layers : Array(PixelLayer)? = nil
 
     def initialize(@width : Int32, @height : Int32, @format : PixelFormat = PixelFormat::RGBA8, palette : Palette? = nil)
       @clock = Clock.new
@@ -132,6 +133,7 @@ module Garnet::Raster
     # :nodoc:
     def layers_changed : Nil
       @layers_revision = @clock.tick
+      @pixel_layers = nil
     end
 
     # The composite revision of tile (*tx*, *ty*): it moves whenever the
@@ -139,7 +141,8 @@ module Garnet::Raster
     # re-composites only tiles whose revision moved.
     def tile_revision(tx : Int32, ty : Int32) : UInt64
       result = layers_revision
-      root.each_pixel_layer do |layer|
+      layers = @pixel_layers ||= root.pixel_layers
+      layers.each do |layer|
         result = {result, layer.image.tile_revision(tx, ty)}.max
         layer.mask.try { |mask| result = {result, mask.tile_revision(tx, ty)}.max }
       end

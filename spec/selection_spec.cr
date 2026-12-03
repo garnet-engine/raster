@@ -104,3 +104,14 @@ describe R::Fill do
     target[10, 2].a.should eq(0_f32)
   end
 end
+
+describe "R::Selection#active?" do
+  it "follows changes to the mask" do
+    selection = R::Selection.new(16, 16)
+    selection.active?.should be_false
+    selection.rect(R::Rect.new(1, 1, 2, 2))
+    selection.active?.should be_true
+    selection.clear
+    selection.active?.should be_false
+  end
+end

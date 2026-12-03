@@ -18,6 +18,8 @@ module Garnet::Raster
   # apply to the whole image.
   class Selection
     getter mask : TiledImage
+    @active = false
+    @checked = UInt64::MAX
 
     def initialize(width : Int32, height : Int32, clock : Clock = Clock.new)
       @mask = TiledImage.new(width, height, PixelFormat::Gray8, clock: clock)
@@ -32,7 +34,12 @@ module Garnet::Raster
     end
 
     def active? : Bool
-      mask.tile_count > 0
+      # Cached per mask revision: strokes ask once per pixel.
+      unless @checked == mask.revision
+        @active = mask.tile_count > 0
+        @checked = mask.revision
+      end
+      @active
     end
 
     # How selected (*x*, *y*) is, 0 to 1; 1 everywhere when inactive.
