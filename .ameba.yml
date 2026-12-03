@@ -1,0 +1,28 @@
+Globs:
+  - "src/**/*.cr"
+  - "spec/**/*.cr"
+
+Excluded:
+  - lib/**
+
+Version: "1.7.0"
+
+# Tile and pixel coordinates read best as tx, ty, px, py.
+Naming/BlockParameterName:
+  Enabled: false
+
+# Specs assert on values they just created.
+Lint/NotNil:
+  Excluded:
+    - spec/**
+
+# Pixel-format dispatch, codec parsing and blend-mode tables are flat
+# case statements; splitting them would scatter one table across methods.
+Metrics/CyclomaticComplexity:
+  Excluded:
+    - src/garnet-raster/blend.cr
+    - src/garnet-raster/brush.cr
+    - src/garnet-raster/filters.cr
+    - src/garnet-raster/png.cr
+    - src/garnet-raster/selection.cr
+    - src/garnet-raster/storage.cr

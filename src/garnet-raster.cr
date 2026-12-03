@@ -1,0 +1,26 @@
+require "json"
+require "garnet-color"
+require "garnet-graphics"
+require "./garnet-raster/error"
+require "./garnet-raster/rect"
+require "./garnet-raster/pixel"
+require "./garnet-raster/tiled_image"
+require "./garnet-raster/blend"
+require "./garnet-raster/png"
+require "./garnet-raster/exr"
+require "./garnet-raster/layers"
+require "./garnet-raster/kernels"
+require "./garnet-raster/selection"
+require "./garnet-raster/random"
+require "./garnet-raster/brush"
+require "./garnet-raster/fill"
+require "./garnet-raster/filters"
+require "./garnet-raster/operations"
+require "./garnet-raster/document"
+require "./garnet-raster/storage"
+require "./garnet-raster/schema"
+
+# Headless tiled raster editing for Garnet editor modes. See the README.
+module Garnet::Raster
+  VERSION = "0.1.0"
+end

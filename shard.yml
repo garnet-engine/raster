@@ -1,0 +1,13 @@
+name: garnet-raster
+version: 0.1.0
+crystal: ">= 1.19.1"
+license: MIT
+description: Headless tiled raster images for Garnet editors - copy-on-write tile undo, layer stacks with blend modes, a deterministic brush engine, selection masks, filters and PNG/EXR save files
+
+dependencies:
+  garnet-graphics:
+    github: garnet-engine/graphics
+    branch: main
+  garnet-color:
+    github: garnet-engine/color
+    branch: main

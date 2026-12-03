@@ -1,0 +1,7 @@
+/lib/
+/bin/
+/.garnet/
+/shard.lock
+*.dwarf
+*.pdb
+*.exe

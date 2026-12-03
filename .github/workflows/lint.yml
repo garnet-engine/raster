@@ -1,0 +1,32 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ameba:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: crystal-lang/install-crystal@v1
+        with:
+          crystal: 1.19.1
+
+      - name: Check formatting
+        run: crystal tool format --check src spec
+
+      - name: Install Ameba 1.7.0
+        run: |
+          curl -fsSL https://github.com/crystal-ameba/ameba/archive/refs/tags/v1.7.0.tar.gz | tar -xz -C /tmp
+          cd /tmp/ameba-1.7.0 && make build && sudo cp bin/ameba /usr/local/bin/ameba
+
+      - name: Run Ameba
+        run: ameba --no-color
