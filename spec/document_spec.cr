@@ -250,3 +250,13 @@ describe R::Schema do
     variants.find!(&.["properties"]["op"]["const"].==("apply_filter"))["properties"]["filter"]["enum"].as_a.size.should eq(R::Filters::NAMES.size)
   end
 end
+
+describe "R::Document#apply with a typed array" do
+  it "accepts arrays of one operation type" do
+    document = R::Document.new(8, 8)
+    document.apply([R::AddLayer.new("a")])
+    document.apply([R::FillRect.new("a", R::Rect.new(0, 0, 2, 2), R::PaintColor.new(red))])
+    document.undo.should be_true
+    document.pixel_layer("a").image.tile_count.should eq(0)
+  end
+end

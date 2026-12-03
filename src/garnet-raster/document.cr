@@ -172,8 +172,11 @@ module Garnet::Raster
     # or with `revision_conflict` unless `#revision == expected_revision`.
     def apply(operations : Array(Operation), expected_revision : UInt64? = nil) : Array(Operation)
       check_revision(expected_revision)
-      inverse = run(operations)
-      record(operations, inverse)
+      # Copy into an `Array(Operation)`: callers may pass an array of one
+      # operation type, which the history must not alias.
+      batch = operations.map(&.as(Operation))
+      inverse = run(batch)
+      record(batch, inverse)
       inverse
     end
 
